@@ -13,4 +13,13 @@ void main() {
     service.updateLessonProgress('lesson-1', 1.5);
     expect(service.getLessonProgress('lesson-1'), 1.0);
   });
+
+  test('نوع دادهٔ خراب در حافظهٔ ذخیره‌شده مانع شروع برنامه نمی‌شود', () async {
+    SharedPreferences.setMockInitialValues({'mastered_words': 42});
+    final service = ProgressService();
+    await service.init();
+    expect(service.getLessonProgress('lesson-1'), 0.0);
+    expect(service.weakWordsList, isEmpty);
+    expect(service.totalAttempts, 0);
+  });
 }

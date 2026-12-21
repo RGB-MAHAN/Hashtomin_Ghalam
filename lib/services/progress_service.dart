@@ -11,8 +11,18 @@ class ProgressService extends ChangeNotifier {
   int _totalAttempts = 0;
 
   Future<void> init() async {
-    _prefs = await SharedPreferences.getInstance();
-    _load();
+    try {
+      _prefs = await SharedPreferences.getInstance();
+      _load();
+    } catch (_) {
+      // Storage/plugin failures must never prevent the app from opening.
+      _prefs = null;
+      _lessonProgress.clear();
+      _masteredWords.clear();
+      _weakWords.clear();
+      _totalCorrect = 0;
+      _totalAttempts = 0;
+    }
   }
 
   void _load() {
