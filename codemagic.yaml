@@ -1,0 +1,32 @@
+workflows:
+  android-workflow:
+    name: Android Build (Free)
+    max_build_duration: 60
+    instance_type: mac_mini_m1
+    environment:
+      flutter: stable
+      java: 17
+      vars:
+        PACKAGE_NAME: "com.hashtomin.ghalam"
+    scripts:
+      - name: Set up local.properties
+        script: |
+          echo "flutter.sdk=$HOME/programs/flutter" > android/local.properties
+      - name: Get Flutter packages
+        script: |
+          flutter pub get
+      - name: Flutter analyze (optional)
+        script: |
+          flutter analyze || true
+      - name: Build APK (debug)
+        script: |
+          flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+    publishing:
+      email:
+        recipients:
+          - your-email@example.com
+        notify:
+          success: true
+          failure: false
