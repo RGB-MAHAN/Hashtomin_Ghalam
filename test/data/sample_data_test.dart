@@ -18,10 +18,22 @@ void main() {
         .where((lesson) => RegExp(r'^dars\d+$').hasMatch(lesson.id))
         .toList();
     expect(mainLessons.length, 17);
-    expect(allLessons.any((lesson) => lesson.title == 'ارغوان ایران'), isTrue);
-    expect(allLessons.any((lesson) => lesson.title == 'سفر شگفت'), isTrue);
-    expect(allLessons.any((lesson) => lesson.title.contains('آشپزاده وزیر')), isTrue);
-    expect(allLessons.any((lesson) => lesson.title == 'راه نیک‌بختی'), isTrue);
+    expect(allLessons.any((lesson) => lesson.title == 'ارمغان ایران'), isTrue);
+    expect(allLessons.any((lesson) => lesson.title == 'سَفَر شکفتن'), isTrue);
+    expect(allLessons.any((lesson) => lesson.title.contains('آشپز زادۀ وزیر')), isTrue);
+    expect(allLessons.any((lesson) => lesson.title == 'راهِ نیک‌بختی'), isTrue);
+  });
+
+  test('عنوان‌های اصلی با فهرست کتاب ۱۴۰۵–۱۴۰۶ هماهنگ‌اند', () {
+    final titles = allLessons.map((lesson) => lesson.title).toSet();
+    expect(titles, contains('قلم سحر آمیز، دو نامه'));
+    expect(titles, contains('پرچم داران'));
+    expect(titles, contains('شیرِ حق'));
+    expect(titles, contains('ادبیات انقلاب'));
+    final lesson7 = allLessons.singleWhere((lesson) => lesson.id == 'dars7');
+    expect(lesson7.text, isNot(contains('فناوری')));
+    final lesson13 = allLessons.singleWhere((lesson) => lesson.id == 'dars13');
+    expect(lesson13.text, isNot(contains('تفاوت دو بخش عنوان درس')));
   });
 
   test('شناسه و عنوان همهٔ بخش‌ها معتبر است', () {
@@ -33,12 +45,12 @@ void main() {
     }
   });
 
-  test('عنوان درس چهاردهم با چاپ سیزدهم ۱۴۰۵ هماهنگ است', () {
-    expect(allLessons.any((lesson) => lesson.title == 'یاد حسین علیه‌السلام'), isTrue);
+  test('عنوان درس چهاردهم با فهرست کتاب ۱۴۰۵–۱۴۰۶ هماهنگ است', () {
+    expect(allLessons.any((lesson) => lesson.title == 'یاد حسین علیه السلام'), isTrue);
   });
 
-  test('عنوان آشپزاده وزیر با چاپ فعلی کتاب هماهنگ است', () {
-    expect(allLessons.any((lesson) => lesson.title.contains('آشپزاده وزیر')), isTrue);
+  test('عنوان درس نهم با فهرست کتاب ۱۴۰۵–۱۴۰۶ هماهنگ است', () {
+    expect(allLessons.any((lesson) => lesson.title.contains('آشپز زادۀ وزیر')), isTrue);
     expect(allLessons.any((lesson) => lesson.title.contains('شیرزاده وزیر')), isFalse);
   });
 }

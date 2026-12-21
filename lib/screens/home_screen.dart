@@ -61,7 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ).animate().fadeIn(duration: 600.ms).slideY(begin: -0.2),
                     const SizedBox(height: 6),
                     Text(
-                      'تمرین املای فارسی هشتم · چاپ سیزدهم ۱۴۰۵',
+                      'کتاب درسی فارسی پایه هشتم · ۱۴۰۵–۱۴۰۶',
                       style: Theme.of(context).textTheme.bodyMedium,
                     ).animate().fadeIn(delay: 200.ms),
                     const SizedBox(height: 24),
