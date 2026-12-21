@@ -1,10 +1,14 @@
 name: Flutter build and release
+
 on:
   push:
     branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,20 +21,60 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+
       - name: Install dependencies
         run: flutter pub get
+
+      # AGP 9 includes Kotlin support; remove the legacy plugin setup used by
+      # shared_preferences_android so it remains compatible with AGP 9.
+      - name: Make Android plugin compatible with AGP 9
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          matches = list((Path.home() / '.pub-cache/hosted/pub.dev').glob('shared_preferences_android-*/android/build.gradle'))
+          if not matches:
+              raise SystemExit('shared_preferences_android build.gradle was not found')
+          for path in matches:
+              source = path.read_text()
+              lines = source.splitlines(keepends=True)
+              cleaned = []
+              i = 0
+              while i < len(lines):
+                  stripped = lines[i].strip()
+                  if stripped == "apply plugin: 'kotlin-android'" or stripped == 'apply plugin: "kotlin-android"':
+                      i += 1
+                      continue
+                  if stripped == 'kotlinOptions {':
+                      i += 1
+                      while i < len(lines) and lines[i].strip() != '}':
+                          i += 1
+                      i += 1
+                      continue
+                  cleaned.append(lines[i])
+                  i += 1
+              source = ''.join(cleaned)
+              path.write_text(source)
+              print(f'Patched {path}')
+          PY
+
       - name: Analyze source
         run: flutter analyze --no-fatal-infos
       - name: Run tests
         run: flutter test
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build release APKs
+        run: flutter build apk --release --split-per-abi
+
       - uses: actions/upload-artifact@v4
         with:
-          name: hashtomin-ghalam-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
-      - uses: softprops/action-gh-release@v2
+          name: hashtomin-ghalam-apks
+          path: build/app/outputs/flutter-apk/app-*-release.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: هشتمین قلم 1.1.0
-          files: build/app/outputs/flutter-apk/app-release.apk
+          tag_name: ${{ github.ref_name }}
+          name: هشتمین قلم ${{ github.ref_name }}
+          files: build/app/outputs/flutter-apk/app-*-release.apk
