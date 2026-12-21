@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../theme.dart';
+import '../models/lesson.dart';
 import '../data/sample_data.dart';
 import '../services/progress_service.dart';
 import '../services/tts_service.dart';
@@ -15,10 +16,10 @@ class WeakWordsScreen extends StatelessWidget {
     final allWords = getAllHardWords();
 
     // پیدا کردن معنی کلمات ضعیف
-    final items = weak.map((w) {
-      final found = allWords.where((h) => h.word == w).toList();
-      return found.isNotEmpty ? found.first : null;
-    }).whereType<dynamic>().toList();
+    final items = weak.map((w) => allWords.firstWhere(
+          (h) => h.word == w,
+          orElse: () => HardWord(word: w, meaning: 'این واژه در فهرست فعلی درس‌ها نیست.'),
+        )).toList();
 
     return Scaffold(
       appBar: AppBar(
@@ -46,7 +47,7 @@ class WeakWordsScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: AppTheme.bgCard,
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: AppTheme.inkRed.withOpacity(0.3)),
+                    border: Border.all(color: AppTheme.inkRed.withValues(alpha: 0.3)),
                   ),
                   child: Row(
                     children: [

@@ -156,10 +156,10 @@ class _PracticeLessonScreenState extends State<PracticeLessonScreen> {
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
                   color: _lastCorrect == null
-                      ? Colors.white.withOpacity(0.08)
+                      ? Colors.white.withValues(alpha: 0.08)
                       : _lastCorrect!
-                          ? AppTheme.inkTeal.withOpacity(0.5)
-                          : AppTheme.inkRed.withOpacity(0.5),
+                          ? AppTheme.inkTeal.withValues(alpha: 0.5)
+                          : AppTheme.inkRed.withValues(alpha: 0.5),
                   width: 1.5,
                 ),
               ),
@@ -198,7 +198,7 @@ class _PracticeLessonScreenState extends State<PracticeLessonScreen> {
                     onPressed: _playCurrent,
                     icon: const Icon(Icons.volume_up_rounded),
                     style: IconButton.styleFrom(
-                      backgroundColor: AppTheme.inkTeal.withOpacity(0.2),
+                      backgroundColor: AppTheme.inkTeal.withValues(alpha: 0.2),
                       foregroundColor: AppTheme.inkTeal,
                     ),
                   ),

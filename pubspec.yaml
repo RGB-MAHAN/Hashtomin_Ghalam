@@ -1,7 +1,7 @@
 name: hashtomin_ghalam
 description: اپ تمرین املای فارسی هشتم - هشتمین قلم
 publish_to: 'none'
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -10,7 +10,6 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^2.0.0
-  flutter_tts: ^4.2.5
   shared_preferences: ^2.5.6
   provider: ^6.1.6
   google_fonts: ^9.0.0
@@ -32,3 +31,9 @@ flutter:
   #       - asset: assets/fonts/Vazirmatn-Regular.ttf
   #       - asset: assets/fonts/Vazirmatn-Bold.ttf
   #         weight: 700
+
+dependency_overrides:
+  # The latest Android implementation builds a native JNI helper with host CMake;
+  # These stable platform-channel implementations avoid native JNI/CMake builds in Termux.
+  shared_preferences_android: 2.4.17
+  path_provider_android: 2.2.18

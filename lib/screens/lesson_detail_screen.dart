@@ -41,7 +41,7 @@ class LessonDetailScreen extends StatelessWidget {
             children: [
               Chip(
                 label: Text(lesson.type),
-                backgroundColor: AppTheme.inkGold.withOpacity(0.15),
+                backgroundColor: AppTheme.inkGold.withValues(alpha: 0.15),
                 labelStyle: const TextStyle(color: AppTheme.inkGold, fontSize: 12),
               ),
               const SizedBox(width: 8),
@@ -69,7 +69,7 @@ class LessonDetailScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppTheme.bgElevated,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: Colors.white.withOpacity(0.05)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
               ),
               child: Text(
                 lesson.text,
@@ -101,8 +101,8 @@ class LessonDetailScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(
                     color: mastered
-                        ? AppTheme.inkTeal.withOpacity(0.4)
-                        : Colors.white.withOpacity(0.06),
+                        ? AppTheme.inkTeal.withValues(alpha: 0.4)
+                        : Colors.white.withValues(alpha: 0.06),
                   ),
                 ),
                 child: Row(

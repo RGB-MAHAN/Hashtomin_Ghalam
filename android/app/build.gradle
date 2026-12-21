@@ -13,6 +13,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
+
     defaultConfig {
         applicationId = "com.hashtomin.ghalam"
         minSdk = flutter.minSdkVersion
@@ -25,6 +26,12 @@ android {
         release {
             signingConfig = signingConfigs.debug
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 

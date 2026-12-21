@@ -1,24 +1,26 @@
-import 'package:flutter_tts/flutter_tts.dart';
+import 'package:flutter/services.dart';
 
 class TtsService {
-  final FlutterTts _tts = FlutterTts();
-  late final Future<void> _ready = _configure();
-
-  Future<void> _configure() async {
-    await _tts.setLanguage('fa-IR');
-    await _tts.setSpeechRate(0.45);
-    await _tts.setVolume(1.0);
-    await _tts.setPitch(1.0);
-  }
+  static const MethodChannel _channel = MethodChannel('hashtomin/tts');
 
   Future<void> speak(String text) async {
-    await _ready;
-    await _tts.stop();
-    await _tts.speak(text);
+    if (text.trim().isEmpty) return;
+    try {
+      await _channel.invokeMethod<bool>('speak', {'text': text});
+    } on PlatformException {
+      // موتور گفتار یا زبان فارسی ممکن است روی دستگاه فعال نباشد.
+    } on MissingPluginException {
+      // در تست‌ها یا پیش‌نمایش‌های بدون پلتفرم اندروید، گفتار در دسترس نیست.
+    }
   }
 
   Future<void> stop() async {
-    await _ready;
-    await _tts.stop();
+    try {
+      await _channel.invokeMethod<bool>('stop');
+    } on PlatformException {
+      // موتور گفتار در این دستگاه در دسترس نیست.
+    } on MissingPluginException {
+      // کانال بومی فقط در نسخهٔ اندروید ثبت می‌شود.
+    }
   }
 }

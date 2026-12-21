@@ -43,7 +43,7 @@ class _PracticeGlobalScreenState extends State<PracticeGlobalScreen> {
   }
 
   void _check() {
-    if (_finished) return;
+    if (_finished || _lastCorrect != null) return;
     final user = _controller.text;
     final correctWord = _words[_current].word;
     final isOk = SpellingChecker.isCorrect(user, correctWord);
